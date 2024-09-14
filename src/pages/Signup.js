@@ -9,10 +9,10 @@ function Signup({ toggleForm }) {
     role: '',
   });
 
-  const [error, setError] = useState(''); // Now utilized for error messages
-  const [existingUsers] = useState(['existingUser1']); // Dummy existing users
+  const [error, setError] = useState(''); // For error messages
   const [isRegistered, setIsRegistered] = useState(false);
-  
+  const existingUsers = ['existingUser1']; // Dummy existing users
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -22,23 +22,25 @@ function Signup({ toggleForm }) {
   };
 
   const validatePassword = (password) => {
-    const regex = /^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*[a-z]).{8,}$/;
+    // Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, and one special character
+    const regex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[!@#$%^&*]).{8,}$/;
     return regex.test(password);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsRegistered(false);
+    setError('');
+
+    // Validation checks
     if (!formData.username) {
       setError('User Name is required.');
     } else if (!formData.password || !validatePassword(formData.password)) {
-      setError(
-        'Password must contain at least 8 characters, 1 uppercase letter, and 1 special character.'
-      );
+      setError('Password must contain at least 8 characters, 1 uppercase letter, and 1 special character.');
     } else if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match.');
     } else if (existingUsers.includes(formData.username)) {
-      alert('You already have an account.');
+      setError('User already exists.');
     } else {
       setIsRegistered(true);
       alert('Registered successfully!');
@@ -48,18 +50,19 @@ function Signup({ toggleForm }) {
         confirmPassword: '',
         role: ''
       });
-      toggleForm('close'); // Automatically close the form after registration
+      // Redirect to home page
+      window.location.href = '/';
     }
   };
 
   return (
     <div className="signup-container">
       <form className="signup-form" onSubmit={handleSubmit}>
-        <h2 className='login-font'>Signup</h2>
+        <h2 className='signup-title'>Signup</h2>
 
         {/* Username */}
         <div className="form-group">
-          <label className='user-font'>User Name:</label>
+          <label className='form-label'>User Name:</label>
           <input
             type="text"
             name="username"
@@ -73,7 +76,7 @@ function Signup({ toggleForm }) {
 
         {/* Password */}
         <div className="form-group">
-          <label className='user-font'>Password:</label>
+          <label className='form-label'>Password:</label>
           <input
             type="password"
             name="password"
@@ -84,16 +87,16 @@ function Signup({ toggleForm }) {
           />
           <span className="required-field">Password is a required field</span>
           {/* Display error message */}
-          {error && <div className='required-field'>{error}</div>}
+          {error && <div className='error-message'>{error}</div>}
         </div>
         
         {/* Confirm Password */}
         <div className="form-group">
-          <label className='user-font'>Confirm Password:</label>
+          <label className='form-label'>Confirm Password:</label>
           <input
             type="password"
             name="confirmPassword"
-            placeholder="Enter Confirm Password"
+            placeholder="Confirm Password"
             value={formData.confirmPassword}
             onChange={handleChange}
             required
@@ -102,7 +105,7 @@ function Signup({ toggleForm }) {
 
         {/* Role Dropdown */}
         <div className="form-group">
-          <label className='user-font'>Role:</label>
+          <label className='form-label'>Role:</label>
           <select name="role" value={formData.role} onChange={handleChange} required>
             <option value="">Select Role</option>
             <option value="Admin">Admin</option>
@@ -110,7 +113,7 @@ function Signup({ toggleForm }) {
           </select>
         </div>
         
-        {/* Register and Existing User button */}
+        {/* Registration success and buttons */}
         {isRegistered && <div className="success-message">Registered successfully!</div>}
         <div className="button-group">
           <button type="submit" className="register-button">
@@ -130,6 +133,11 @@ function Signup({ toggleForm }) {
 }
 
 export default Signup;
+
+
+
+
+
 
 
 

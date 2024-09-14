@@ -1,0 +1,82 @@
+/* Sidebar container */
+.sidebar {
+  position: fixed;
+  top: 0;
+  
+  display: flex;
+
+  left: -250px; /* Initially hidden */
+  width: 250px;
+  height: 100vh;
+  z-index: 40;
+}
+
+/* When sidebar is open */
+.sidebar.open {
+  left: 0;
+}
+
+/* Button to toggle the sidebar */
+.sidebar-toggle-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #007bff;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Sidebar content styling */
+.sidebar-content {
+  padding: 20px;
+}
+
+/* Sidebar list items */
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-list li {
+  margin-bottom: 15px;
+}
+
+/* Sidebar links */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #000;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #e2e6ea;
+}
+
+.sidebar-link:hover {
+  background-color: #d1d8e0;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.sidebar-text {
+  font-size: 16px;
+}
+
+/* Screen reader-only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

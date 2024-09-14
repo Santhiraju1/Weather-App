@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+
+import React, { useState } from 'react'; 
 import './Login.css';
 
 function Login({ toggleForm }) {
@@ -20,14 +21,17 @@ function Login({ toggleForm }) {
     e.preventDefault();
     // Simulate successful login
     alert(`Login successful! Username: ${formData.username}`);
-    toggleForm();  // Close the form after successful login
+    // Assuming you want to redirect or close the form
+    // For example, redirect to home page:
+    window.location.href = "/";
+    // Or close the form:
+    // toggleForm();  
   };
 
   return (
     <div className="login-container">
       <form className="login-form" onSubmit={handleSubmit}>
         <h2 className='login-font'>Login</h2>
-        {/* Username */}
         <div className="form-group">
           <label className='user-font'>User Name:</label>
           <input
@@ -39,8 +43,6 @@ function Login({ toggleForm }) {
             required
           />
         </div>
-
-        {/* Password */}
         <div className="form-group">
           <label className='user-font'>Password:</label>
           <input
@@ -52,8 +54,6 @@ function Login({ toggleForm }) {
             required
           />
         </div>
-
-        {/* Remember Me */}
         <div className="form-group-remember">
           <input
             type="checkbox"
@@ -63,8 +63,6 @@ function Login({ toggleForm }) {
           />
           <label className='user-font'>Remember Me</label>
         </div>
-
-        {/* Login and New User button */}
         <div className="button-group">
           <button type="submit" className="login-button">
             Login

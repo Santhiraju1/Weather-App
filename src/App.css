@@ -1,23 +1,7 @@
-/* Remove default margins and paddings */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
-}
 
-.user-font{
-  font-family: Verdana, Arial, Helvetica, sans-serif;
-  
-  font-size: 17px;
-}
-.login-font {
-  font-family: 'Serif'  sans-serif;
-  font-size: 40px;
-  text-shadow: 1px 1px 1px #401111;
-  color: #007bff;
-}
+
+
+/* Optional: Ensure that page content can scroll if it exceeds the viewport height */
+
+
