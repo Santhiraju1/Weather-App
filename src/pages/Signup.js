@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Signup.css';
+import { Link } from 'react-router-dom';
 
 function Signup({ toggleForm }) {
   const [formData, setFormData] = useState({
@@ -58,7 +59,7 @@ function Signup({ toggleForm }) {
   return (
     <div className="signup-container">
       <form className="signup-form" onSubmit={handleSubmit}>
-        <h2 className='signup-title'>Signup</h2>
+        <h2 className='signup-title text-3xl font-bold mb-4'>Signup</h2>
 
         {/* Username */}
         <div className="form-group">
@@ -119,13 +120,16 @@ function Signup({ toggleForm }) {
           <button type="submit" className="register-button">
             Register
           </button>
+          <Link to="/login">
           <button
+          
             type="button"
             className="existing-user-button"
-            onClick={() => toggleForm('login')} // Switch to login form
+             // Switch to login form
           >
             Existing User? Login here
           </button>
+          </Link>
         </div>
       </form>
     </div>
